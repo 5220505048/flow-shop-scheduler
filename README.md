@@ -1,37 +1,22 @@
-🚀 Flow Shop Scheduling Optimizer (Akış Tipi Çizelgeleme)
-Bu proje, üretim yönetimi ve operasyonel araştırmaların temel problemlerinden biri olan Flow Shop Scheduling problemini, Dinamik Programlama (Dynamic Programming) yöntemlerini kullanarak optimize eden Java tabanlı bir yazılımdır.
+# 🧬 Gaussian Mixture Model (GMM) Implementation from Scratch
 
-🎯 Projenin Amacı
-Birden fazla işin, belirli bir makine sırasına göre en kısa sürede (Makespan) nasıl tamamlanacağını hesaplar. Amacımız, toplam işlem süresini ve makineler arası geçiş maliyetlerini minimize ederek sistem verimliliğini en üst düzeye çıkarmaktır.
+Bu proje, Makine Öğrenmesi'nin temel taşlarından biri olan **Gaussian Mixture Model (GMM)** algoritmasının **C** dili kullanılarak, dış bir kütüphane olmaksızın (from scratch) geliştirilmiş halidir.
 
-✨ Öne Çıkan Özellikler
-🧠 Dinamik Programlama Yaklaşımı: Karmaşık çizelgeleme problemlerini alt problemlere bölerek en optimal sonucu garanti eder.
+## 🚀 Proje Genel Bakışı
+Bu yazılım, karmaşık veri setlerini istatistiksel olasılıklara dayalı olarak kümelere ayırmak için **Expectation-Maximization (EM)** algoritmasını kullanır. Her bir verinin hangi kümeye ait olduğunu "olasılıksal" olarak hesaplayarak (Soft Clustering), klasik K-Means algoritmasından çok daha esnek sonuçlar üretir.
 
-📊 Esnek Veri Yapısı: Farklı sayıda iş (job) ve makine kombinasyonları için ölçeklenebilir yapı.
+## 🧠 Teknik Detaylar & Matematiksel Model
+- **E-Step (Expectation):** Verilerin mevcut parametrelerle (ortalama, varyans) kümelere ait olma olasılıklarının hesaplanması.
+- **M-Step (Maximization):** Hesaplanan olasılıklar üzerinden model parametrelerinin güncellenmesi.
+- **Convergence Control:** `EPSILON` eşik değeri ile yakınsama kontrolü yapılarak optimizasyon sağlanır.
 
-⏱️ Performans Analizi: İşlem sürelerini ve beklemeleri minimize eden algoritma kurgusu.
+## 🛠 Kullanılan Teknolojiler
+- **Dil:** C
+- **Matematik:** Olasılık Teorisi, Normal Dağılım (Gauss), İstatistiksel Modelleme
+- **Yönetim:** Dinamik Bellek Yönetimi (`malloc`/`free`)
 
-🖥️ Java Swing GUI: Kullanıcının verileri kolayca girebileceği ve sonuçları görselleştirebileceği interaktif arayüz.
+## 💻 Nasıl Çalıştırılır?
+1. `main.c` dosyasını derleyin: `gcc main.c -o gmm_model -lm`
+2. Programı çalıştırın: `./gmm_model`
 
-⚙️ Algoritma Detayları
-Proje, her bir işin makineler üzerindeki işlem süresini bir matris olarak ele alır. Algoritma, şu iki kritik noktayı optimize eder:
-
-İş Sıralaması: Makinelerin boş kalma süresini en aza indirecek dizilimi bulur.
-
-Toplam Süre (Makespan): Tüm işlerin tamamlanması için geçen toplam sürenin minimumda tutulması.
-
-🛠️ Kullanılan Teknolojiler
-Dil: Java ☕
-
-Kütüphaneler: Swing (Arayüz), AWT
-
-Metodoloji: Dinamik Programlama, Algoritma Analizi
-
-💻 Kurulum ve Çalıştırma
-Projeyi bilgisayarınıza indirin: git clone [repo-linki]
-
-Proje dizinine gidin ve derleyin: javac Main.java
-
-Uygulamayı başlatın: java Main
-
-Bu çalışma, endüstriyel mühendislik ve yazılım geliştirme prensiplerinin birleşimiyle, gerçek dünya problemlerine algoritmik çözümler üretmek amacıyla geliştirilmiştir.
+> **Not:** Derleme sırasında `-lm` bayrağını eklemeyi unutmayın, çünkü `math.h` kütüphanesi kullanılmaktadır.
