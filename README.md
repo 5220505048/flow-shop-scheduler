@@ -1,22 +1,27 @@
-# 🧬 Gaussian Mixture Model (GMM) Implementation from Scratch
+# Flow Shop Scheduling Optimizer
 
-Bu proje, Makine Öğrenmesi'nin temel taşlarından biri olan **Gaussian Mixture Model (GMM)** algoritmasının **C** dili kullanılarak, dış bir kütüphane olmaksızın (from scratch) geliştirilmiş halidir.
+This project provides an optimal solution for the **Job Shop Scheduling Problem** using **Dynamic Programming**. It calculates the minimum completion time for a series of tasks that can be processed on multiple machines with specific transition costs.
 
-## 🚀 Proje Genel Bakışı
-Bu yazılım, karmaşık veri setlerini istatistiksel olasılıklara dayalı olarak kümelere ayırmak için **Expectation-Maximization (EM)** algoritmasını kullanır. Her bir verinin hangi kümeye ait olduğunu "olasılıksal" olarak hesaplayarak (Soft Clustering), klasik K-Means algoritmasından çok daha esnek sonuçlar üretir.
+## 🚀 The Problem
+In a manufacturing or computing environment, moving a task from Machine A to Machine B often incurs a "transition cost" (setup time). This project aims to find the path that minimizes:
+1. **Processing Time:** Time spent on the machine.
+2. **Transition Cost:** Time/cost spent switching between different machines.
 
-## 🧠 Teknik Detaylar & Matematiksel Model
-- **E-Step (Expectation):** Verilerin mevcut parametrelerle (ortalama, varyans) kümelere ait olma olasılıklarının hesaplanması.
-- **M-Step (Maximization):** Hesaplanan olasılıklar üzerinden model parametrelerinin güncellenmesi.
-- **Convergence Control:** `EPSILON` eşik değeri ile yakınsama kontrolü yapılarak optimizasyon sağlanır.
+## 🛠 Technical Approach
+- **Algorithm:** Dynamic Programming (Memoization)
+- **Time Complexity:** $O(N \cdot M^2)$ where $N$ is the number of jobs and $M$ is the number of machines.
+- **Language:** Java
 
-## 🛠 Kullanılan Teknolojiler
-- **Dil:** C
-- **Matematik:** Olasılık Teorisi, Normal Dağılım (Gauss), İstatistiksel Modelleme
-- **Yönetim:** Dinamik Bellek Yönetimi (`malloc`/`free`)
+## 📊 Logic Overview
+The algorithm builds a DP table where each state `dp[i][j]` represents the minimum cost to complete the $i$-th job on the $j$-th machine, considering all possible previous machine states.
 
-## 💻 Nasıl Çalıştırılır?
-1. `main.c` dosyasını derleyin: `gcc main.c -o gmm_model -lm`
-2. Programı çalıştırın: `./gmm_model`
+```java
+// Core logic:
+int cost = dp[i - 1][k] + transitionCost[k][j] + times[i][j];
+dp[i][j] = Math.min(dp[i][j], cost);
+💻 Usage
+Clone the repository.
 
-> **Not:** Derleme sırasında `-lm` bayrağını eklemeyi unutmayın, çünkü `math.h` kütüphanesi kullanılmaktadır.
+Compile: javac Main.java
+
+Run: java Main
