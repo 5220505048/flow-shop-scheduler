@@ -1,27 +1,28 @@
-# Flow Shop Scheduling Optimizer
+# Flow Shop Scheduling Optimizer (Akış Tipi Çizelgeleme)
 
-This project provides an optimal solution for the **Job Shop Scheduling Problem** using **Dynamic Programming**. It calculates the minimum completion time for a series of tasks that can be processed on multiple machines with specific transition costs.
+Bu proje, üretim yönetimi ve operasyonel araştırmaların temel problemlerinden biri olan Flow Shop Scheduling problemini, Dinamik Programlama (Dynamic Programming) yöntemlerini kullanarak optimize eden Java tabanlı bir yazılımdır.
 
-## 🚀 The Problem
-In a manufacturing or computing environment, moving a task from Machine A to Machine B often incurs a "transition cost" (setup time). This project aims to find the path that minimizes:
-1. **Processing Time:** Time spent on the machine.
-2. **Transition Cost:** Time/cost spent switching between different machines.
+## 🚀 Projenin Amacı
+Birden fazla işin, belirli bir makine sırasına göre en kısa sürede (Makespan) nasıl tamamlanacağını hesaplar. Amacımız, toplam işlem süresini ve makineler arası geçiş maliyetlerini minimize ederek sistem verimliliğini en üst düzeye çıkarmaktır.
 
-## 🛠 Technical Approach
-- **Algorithm:** Dynamic Programming (Memoization)
-- **Time Complexity:** $O(N \cdot M^2)$ where $N$ is the number of jobs and $M$ is the number of machines.
-- **Language:** Java
+## 🛠 Teknik Yaklaşım
+- **Algoritma:** Dinamik Programlama (Memoization/Bellekleme)
+- **Zaman Karmaşıklığı:** $$O(N \cdot M^2)$$— Burada $N$ iş sayısını, $M$ ise makine sayısını temsil eder.
+- **Programlama Dili:** Java
 
-## 📊 Logic Overview
-The algorithm builds a DP table where each state `dp[i][j]` represents the minimum cost to complete the $i$-th job on the $j$-th machine, considering all possible previous machine states.
+## 📊 Algoritma Mantığı (Logic Overview)
+Algoritma, her bir dp[i][j] hücresinin; önceki tüm makine durumlarını dikkate alarak, $i$. işin $j$. makinede tamamlanması için gereken minimum maliyeti temsil ettiği bir Dinamik Programlama (DP) tablosu inşa eder.
+Durum Tanımı (State): dp[i][j], mevcut işin tamamlanma süresini ve önceki makinelerden gelen bekleme maliyetlerini optimize eder.
+
+Optimizasyon Hedefi: Tablo tamamlandığında, son işin son makinedeki değeri bize sistemin en optimal tamamlanma süresini (Makespan) verir.
 
 ```java
 // Core logic:
 int cost = dp[i - 1][k] + transitionCost[k][j] + times[i][j];
 dp[i][j] = Math.min(dp[i][j], cost);
-💻 Usage
-Clone the repository.
+💻 Kurulum ve Çalıştırma
+Projeyi bilgisayarınıza indirin: git clone [repo-linki]
 
-Compile: javac Main.java
+Proje dizinine gidin ve derleyin: javac Main.java
 
-Run: java Main
+Uygulamayı başlatın: java Main
