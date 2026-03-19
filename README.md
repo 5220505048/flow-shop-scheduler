@@ -1,24 +1,37 @@
-# flow-shop-scheduler
-A Java-based optimization tool using Dynamic Programming to solve Flow Shop Scheduling problems by minimizing task completion time and machine transition costs.
+🚀 Akış Tipi Çizelgeleme Optimizasyonu (Flow Shop Scheduling)
+Bu proje, üretim yönetimi ve operasyonel araştırmaların temel problemlerinden biri olan Flow Shop Scheduling problemini, Dinamik Programlama (Dynamic Programming) yöntemlerini kullanarak optimize eden Java tabanlı bir yazılımdır.
 
-# Flow Shop Scheduling Optimizer
+🎯 Projenin Amacı
+Birden fazla işin, belirli bir makine sırasına göre en kısa sürede (Makespan) nasıl tamamlanacağını hesaplar. Amacımız, toplam işlem süresini ve makineler arası geçiş maliyetlerini minimize ederek sistem verimliliğini en üst düzeye çıkarmaktır.
 
-This project provides an optimal solution for the **Job Shop Scheduling Problem** using **Dynamic Programming**. It calculates the minimum completion time for a series of tasks that can be processed on multiple machines with specific transition costs.
+✨ Öne Çıkan Özellikler
+Dinamik Programlama Yaklaşımı: Karmaşık çizelgeleme problemlerini alt problemlere bölerek en optimal sonucu garanti eder.
 
-## 🚀 The Problem
-In a manufacturing or computing environment, moving a task from Machine A to Machine B often incurs a "transition cost" (setup time). This project aims to find the path that minimizes:
-1. **Processing Time:** Time spent on the machine.
-2. **Transition Cost:** Time/cost spent switching between different machines.
+Esnek Veri Yapısı: Farklı sayıda iş (job) ve makine kombinasyonları için ölçeklenebilir yapı.
 
-## 🛠 Technical Approach
-- **Algorithm:** Dynamic Programming (Memoization)
-- **Time Complexity:** $O(N \cdot M^2)$ where $N$ is the number of jobs and $M$ is the number of machines.
-- **Language:** Java
+Performans Analizi: İşlem sürelerini ve beklemeleri minimize eden algoritma kurgusu.
 
-## 📊 Logic Overview
-The algorithm builds a DP table where each state `dp[i][j]` represents the minimum cost to complete the $i$-th job on the $j$-th machine, considering all possible previous machine states.
+Java Swing GUI: Kullanıcının verileri kolayca girebileceği ve sonuçları görselleştirebileceği interaktif arayüz.
 
-```java
-// Core logic:
-int cost = dp[i - 1][k] + transitionCost[k][j] + times[i][j];
-dp[i][j] = Math.min(dp[i][j], cost);
+🧠 Algoritma Detayları
+Proje, her bir işin makineler üzerindeki işlem süresini bir matris olarak ele alır. Algoritma, şu iki kritik noktayı optimize eder:
+
+İş Sıralaması: Makinelerin boş kalma süresini en aza indirecek dizilimi bulur.
+
+Toplam Süre (Makespan): Tüm işlerin tamamlanması için geçen toplam sürenin minimumda tutulması.
+
+🛠 Teknik Detaylar
+Dil: Java
+
+Kütüphaneler: Swing (Arayüz), AWT
+
+Metodoloji: Dinamik Programlama, Algoritma Analizi
+
+💻 Kurulum ve Çalıştırma
+Projeyi bilgisayarınıza indirin: git clone [repo-linki]
+
+Proje dizinine gidin ve derleyin: javac Main.java
+
+Uygulamayı başlatın: java Main
+
+Bu çalışma, endüstriyel mühendislik ve yazılım geliştirme prensiplerinin birleşimiyle, gerçek dünya problemlerine algoritmik çözümler üretmek amacıyla geliştirilmiştir.
