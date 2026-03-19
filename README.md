@@ -20,7 +20,7 @@ Proje, her bir işin makineler üzerindeki işlem süresini bir matris olarak el
 
 Toplam Süre (Makespan): Tüm işlerin tamamlanması için geçen toplam sürenin minimumda tutulması.
 
-🛠️ Teknik Detaylar
+🛠️ Kullanılan Teknolojiler
 Dil: Java ☕
 
 Kütüphaneler: Swing (Arayüz), AWT
